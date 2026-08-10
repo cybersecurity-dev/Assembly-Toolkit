@@ -36,6 +36,39 @@ ld -m elf_x86_64 helloworld.o -o helloworld
 ---
 
 ## Windows
+> Add NASM to your PATH (current session)
+
+```powershell
+$env:PATH += ";$env:LOCALAPPDATA\bin\NASM"
+```
+
+> Verify:
+
+```powershell
+nasm -v
+where.exe nasm
+Get-Command nasm
+Get-Command nasm -All
+```
+Visual Studio typically provides several environment setup scripts:
+- vcvars32.bat → x86 tools
+- vcvars64.bat → x64 tools
+- vcvarsamd64_x86.bat → cross-compile x86 from x64
+- VsDevCmd.bat → full Visual Studio developer environment
+
+
+```powershell
+cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\Common7\Tools\VsDevCmd.bat"""
+```
+- /k = Keeps CMD Open
+- /c = Closes CMD immediately after carry out command
+
+```powershell
+cmd /c """C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"" && cl main.c"
+```
+- Runs vcvars32.bat
+- Runs cl main.c
+- Exits
 
 ### x86
 Those symbols are Win32 API functions:
@@ -45,6 +78,12 @@ Those symbols are Win32 API functions:
 
 ```powershell
 "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"
+# >> & "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"
+# OR
+# >> cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"""
+```
+
+```powershell
 nasm -f win32 helloworld_win_x86.asm -o helloworld_win_x86.obj
 link helloworld_win_x86.obj kernel32.lib /subsystem:console /entry:main
 ```
@@ -53,6 +92,13 @@ link helloworld_win_x86.obj kernel32.lib /subsystem:console /entry:main
 
 ```powershell
 "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars64.bat"
+# >> & "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars64.bat"
+# OR
+# >> cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars64.bat"""
+```
+> After this command you're no longer in PowerShell. You're now in a CMD window.
+
+```powershell
 nasm -f win64 helloworld_win_x64.asm -o helloworld_win_x64.obj
 link helloworld_win_x64.obj kernel32.lib /entry:main /subsystem:console
 ```
