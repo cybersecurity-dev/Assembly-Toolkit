@@ -50,12 +50,20 @@ where.exe nasm
 Get-Command nasm
 Get-Command nasm -All
 ```
+
+> "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"
+
+It does not execute the batch file.
+
+> & "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"
+
+The **`&`** is PowerShell's call operator. It tells PowerShell: `Execute the file at this path.`
+
 Visual Studio typically provides several environment setup scripts:
 - vcvars32.bat → x86 tools
 - vcvars64.bat → x64 tools
 - vcvarsamd64_x86.bat → cross-compile x86 from x64
 - VsDevCmd.bat → full Visual Studio developer environment
-
 
 ```powershell
 cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\Common7\Tools\VsDevCmd.bat"""
@@ -77,11 +85,9 @@ Those symbols are Win32 API functions:
 - ExitProcess → exported by `Kernel32.dll`
 
 ```powershell
-"C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"
-# >> & "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"
-# OR
-# >> cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"""
+cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars32.bat"""
 ```
+> After this command you're no longer in PowerShell. You're now in a CMD window.
 
 ```powershell
 nasm -f win32 helloworld_win_x86.asm -o helloworld_win_x86.obj
@@ -91,10 +97,7 @@ link helloworld_win_x86.obj kernel32.lib /subsystem:console /entry:main
 ### x64
 
 ```powershell
-"C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars64.bat"
-# >> & "C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars64.bat"
-# OR
-# >> cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars64.bat"""
+cmd /k """C:\Program Files\Microsoft Visual Studio\18\Professional\VC\Auxiliary\Build\vcvars64.bat"""
 ```
 > After this command you're no longer in PowerShell. You're now in a CMD window.
 
