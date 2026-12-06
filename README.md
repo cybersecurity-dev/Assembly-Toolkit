@@ -178,6 +178,39 @@ ishikawa-beta
     <img src="https://github.com/cybersecurity-dev/cybersecurity-dev/blob/main/assets/bar.gif">
 </p>
 
+```mermaid
+flowchart LR
+    X16["16-bit x86<br/>8086 and 8088<br/><br/>AX, BX, CX, DX<br/>Real mode<br/>Segmented memory"]
+
+    X286["80286<br/><br/>Protected mode<br/>Privilege levels<br/>Memory protection"]
+
+    X32["32-bit IA-32<br/>80386 onward<br/><br/>EAX, EBX, ECX, EDX<br/>Paging<br/>Virtual 8086 mode"]
+
+    X486["80486 and Pentium<br/><br/>Integrated FPU<br/>Cache and pipelining<br/>Superscalar execution"]
+
+    SIMD["SIMD Extensions<br/><br/>MMX<br/>SSE and SSE2<br/>SSE3 and SSE4"]
+
+    X64["64-bit x86-64<br/>AMD64 and Intel 64<br/><br/>RAX-R15<br/>Long mode<br/>RIP-relative addressing"]
+
+    VECTOR["Modern Vector Extensions<br/><br/>AVX<br/>AVX2<br/>AVX-512<br/>AVX10"]
+
+    MODERN["Modern Platform Features<br/><br/>VT-x and AMD-V<br/>CET<br/>AES-NI<br/>AMX and APX"]
+
+    X16 --> X286 --> X32 --> X486 --> SIMD --> X64 --> VECTOR --> MODERN
+
+    classDef legacy fill:#ECEFF1,color:#263238,stroke:#607D8B,stroke-width:2px
+    classDef protected fill:#E3F2FD,color:#0D47A1,stroke:#1976D2,stroke-width:2px
+    classDef modern fill:#E8F5E9,color:#1B5E20,stroke:#43A047,stroke-width:2px
+    classDef vector fill:#F3E5F5,color:#4A148C,stroke:#8E24AA,stroke-width:2px
+    classDef platform fill:#FFF3E0,color:#E65100,stroke:#FB8C00,stroke-width:2px
+
+    class X16,X286 legacy
+    class X32,X486 protected
+    class X64 modern
+    class SIMD,VECTOR vector
+    class MODERN platform
+```
+
 ## 📖 Contents
 - [Installation Steps](#installation-steps)
 - [My Awesome Lists](#my-awesome-lists)
