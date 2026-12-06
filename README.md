@@ -5,6 +5,161 @@
         </a>
     </p>
 
+```mermaid
+ishikawa-beta
+  Assembly Programming Mastery
+    Months 1-2: Architecture and Foundations
+      Data representation
+        Binary
+        Hexadecimal
+        Signed integers
+        Two's complement
+        Endianness
+      CPU architecture
+        Registers
+        Flags
+        Instruction cycle
+        Memory hierarchy
+      Assembly fundamentals
+        Instructions and operands
+        Labels and directives
+        Data movement
+        Integer arithmetic
+      Toolchain
+        NASM or GNU Assembler
+        GCC or Clang linker
+        Visual Studio or VS Code
+      Deliverables
+        Number-conversion toolkit
+        Integer calculator
+
+    Months 3-4: Control Flow and Procedures
+      Control flow
+        Comparisons
+        Conditional jumps
+        Loops
+        Bitwise operations
+      Stack
+        Push and pop
+        Stack frames
+        Local variables
+        Return addresses
+      Procedures
+        Function calls
+        Parameters
+        Return values
+        Register preservation
+      Calling conventions
+        System V AMD64 ABI
+        Microsoft x64 convention
+        ARM calling convention
+      Deliverables
+        Array-processing program
+        ABI-compliant utility
+
+    Months 5-6: Memory and Interoperability
+      Memory addressing
+        Immediate addressing
+        Register addressing
+        Direct addressing
+        Indirect addressing
+        Indexed addressing
+      Data structures
+        Arrays
+        Strings
+        Structures
+        Pointers
+      Object formats
+        ELF
+        PE
+        Sections and symbols
+        Relocations
+      C interoperability
+        Assembly called from C
+        C called from Assembly
+        External symbols
+        Mixed-language debugging
+      Deliverables
+        String-processing library
+        Mixed C and Assembly application
+
+    Months 7-8: Systems and Debugging
+      Linux system programming
+        System calls
+        File operations
+        Processes
+        Signals
+        Memory mapping
+      Binary inspection
+        objdump
+        readelf
+        nm
+        strings
+      Debugging
+        GDB
+        LLDB
+        Breakpoints
+        Register inspection
+        Memory inspection
+      Analysis
+        Disassembly
+        Symbol analysis
+        Control-flow tracing
+      Deliverables
+        Linux system utility
+        Binary-analysis report
+
+    Months 9-10: Reverse Engineering and Embedded
+      Reverse engineering
+        Ghidra
+        IDA Free
+        Function identification
+        Control-flow graphs
+        Data-flow analysis
+      ARM or RISC-V
+        Register model
+        Instruction encoding
+        Branching
+        Procedure calls
+      Embedded development
+        Cross-compilation
+        QEMU emulation
+        Interrupts
+        Memory-mapped I/O
+      Security foundations
+        Stack behavior
+        Buffer boundaries
+        Mitigation awareness
+      Deliverables
+        Reverse-engineering case study
+        Emulated hardware controller
+
+    Months 11-12: Optimization and Project
+      Performance analysis
+        perf
+        Valgrind
+        Cachegrind
+        Compiler Explorer
+      Processor performance
+        Cache locality
+        Branch prediction
+        Instruction scheduling
+        Pipeline behavior
+      SIMD
+        SSE and AVX
+        NEON
+        Vector operations
+        Alignment
+      Final project
+        System utility
+        Optimized algorithm
+        Embedded component
+        Reverse-engineering tool
+      Deliverables
+        SIMD-optimized routine
+        Documented portfolio project
+```
+
 # [Assembly](https://wikipedia.org/wiki/X86_assembly_language) Development Toolkit
 </div>
 
@@ -17,7 +172,7 @@
 <p align="center">
     <a href="https://github.com/cybersecurity-dev/"><img height="25" src="https://github.com/cybersecurity-dev/cybersecurity-dev/blob/main/assets/github.svg" alt="GitHub"></a>
     &nbsp;
-    <a href="https://www.youtube.com/@CyberThreatDefence"><img height="25" src="https://github.com/cybersecurity-dev/cybersecurity-dev/blob/main/assets/youtube.svg" alt="YouTube"></a>
+    <a href="https://www.youtube.com/@CyberThreatDefense"><img height="25" src="https://github.com/cybersecurity-dev/cybersecurity-dev/blob/main/assets/youtube.svg" alt="YouTube"></a>
     &nbsp;
     <a href="https://cyberthreatdefence.com/my_awesome_lists"><img height="20" src="https://github.com/cybersecurity-dev/cybersecurity-dev/blob/main/assets/blog.svg" alt="My Awesome Lists"></a>
     <img src="https://github.com/cybersecurity-dev/cybersecurity-dev/blob/main/assets/bar.gif">
