@@ -180,6 +180,93 @@ ishikawa-beta
 
 ```mermaid
 flowchart LR
+    START((Start)) ==> S1(( )) ==> S2(( )) ==> S3(( )) ==> S4(( )) ==> S5(( )) ==> HEAD{{"Assembly<br/>Programming Toolkit"}}
+
+    %% Core assembly language
+    C1["Instructions and operands"] --> CORE["Core Language"] --> S1
+    C2["Labels and directives"] --> CORE
+    C3["Addressing modes"] --> CORE
+    C4["Branches and loops"] --> CORE
+    C5["Procedures and macros"] --> CORE
+
+    %% Processor architectures
+    A1["x86 and x86-64"] --> ARCH["CPU Architectures"] --> S1
+    A2["ARM and AArch64"] --> ARCH
+    A3["RISC-V"] --> ARCH
+    A4["AVR"] --> ARCH
+    A5["MIPS"] --> ARCH
+
+    %% Assemblers and toolchains
+    T1["NASM"] --> TOOLS["Assemblers and Toolchains"] --> S2
+    T2["MASM"] --> TOOLS
+    T3["GNU Assembler"] --> TOOLS
+    T4["LLVM assembler"] --> TOOLS
+    T5["GCC and Clang"] --> TOOLS
+
+    %% CPU and memory
+    M1["General-purpose registers"] --> MEMORY["CPU and Memory"] --> S3
+    M2["Flags and status registers"] --> MEMORY
+    M3["Stack frames"] --> MEMORY
+    M4["Memory layout"] --> MEMORY
+    M5["Calling conventions"] --> MEMORY
+
+    %% Debugging and analysis
+    D1["GDB and LLDB"] --> DEBUG["Debugging and Analysis"] --> S4
+    D2["objdump and readelf"] --> DEBUG
+    D3["Ghidra"] --> DEBUG
+    D4["IDA Free"] --> DEBUG
+    D5["Compiler Explorer"] --> DEBUG
+
+    %% System interaction
+    S01["System calls"] --> SYSTEM["System Interaction"] --> S5
+    S02["Interrupts"] --> SYSTEM
+    S03["Memory-mapped I/O"] --> SYSTEM
+    S04["I/O ports"] --> SYSTEM
+    S05["C interoperability"] --> SYSTEM
+
+    %% Practical applications
+    P1["Embedded systems"] --> USES["Applications"] --> HEAD
+    P2["Operating-system kernels"] --> USES
+    P3["Device drivers"] --> USES
+    P4["Reverse engineering"] --> USES
+    P5["Performance optimization"] --> USES
+
+    %% Encourage alternating branch placement
+    CORE ~~~ TOOLS
+    TOOLS ~~~ DEBUG
+    DEBUG ~~~ USES
+
+    ARCH ~~~ MEMORY
+    MEMORY ~~~ SYSTEM
+
+    %% Node styles
+    classDef head fill:#5B21B6,color:#FFFFFF,stroke:#7C3AED,stroke-width:4px
+    classDef spine fill:#6D28D9,color:#FFFFFF,stroke:#7C3AED,stroke-width:2px
+    classDef category fill:#EDE9FE,color:#4C1D95,stroke:#8B5CF6,stroke-width:2px
+    classDef item fill:#FAFAFA,color:#212121,stroke:#9CA3AF,stroke-width:1.5px
+
+    class HEAD head
+    class START,S1,S2,S3,S4,S5 spine
+
+    class CORE,ARCH,TOOLS,MEMORY,DEBUG,SYSTEM,USES category
+
+    class C1,C2,C3,C4,C5 item
+    class A1,A2,A3,A4,A5 item
+    class T1,T2,T3,T4,T5 item
+    class M1,M2,M3,M4,M5 item
+    class D1,D2,D3,D4,D5 item
+    class S01,S02,S03,S04,S05 item
+    class P1,P2,P3,P4,P5 item
+
+    %% Main purple spine
+    linkStyle 0,1,2,3,4,5 stroke:#6D28D9,stroke-width:7px
+
+    %% Major category bones
+    linkStyle 7,13,19,25,31,37,43 stroke:#6D28D9,stroke-width:3px
+```
+
+```mermaid
+flowchart LR
     X16["16-bit x86<br/>8086 and 8088<br/><br/>AX, BX, CX, DX<br/>Real mode<br/>Segmented memory"]
 
     X286["80286<br/><br/>Protected mode<br/>Privilege levels<br/>Memory protection"]
